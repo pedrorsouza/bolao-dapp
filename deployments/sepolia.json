@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "chainIdHex": "0xaa36a7",
+  "chainName": "Sepolia",
+  "rpcUrl": "https://ethereum-sepolia-rpc.publicnode.com",
+  "explorer": "https://sepolia.etherscan.io",
+  "factoryAddress": "0x533f1c29F4D4F4b9A533455498262F6DEb826946",
+  "deployBlock": 12233101,
+  "method": "frontend/deploy.html (MetaMask)"
+}
