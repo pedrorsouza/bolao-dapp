@@ -77,7 +77,7 @@ flowchart LR
 | 2. **Modifiers** | `Pool`: `onlyFactory`, `beforeDeadline`, `afterDeadline`, `inStatus`, `exactFee`, `oneBetPerAddress` · `PoolFactory`: `onlyRegisteredPool`, `onlyPoolOrganizer`, `validPoolParams` |
 | 3. **Eventos** capturados pela interface | `PoolCreated`, `BetPlaced`, `BettingClosed`, `ResultSet`, `PrizePaid` (+ `Refunded`) — ver `subscribePool()` e `listenFactory()` em `frontend/app.js` |
 | 4. **Contract Factory** que interage com os criados | `PoolFactory.createPool` (cria) · `PoolFactory.setResult` e `getPoolSummary` (chamam o Pool) |
-| 5. **Testes unitários** | `test/BolaoDApp.test.js` — Hardhat + Mocha + Chai (24 testes, ~98% de cobertura de linhas) |
+| 5. **Testes unitários** | `test/BolaoDApp.test.js` — Hardhat + Mocha + Chai (24 testes, 100% das linhas e funções cobertas) |
 
 ### Como a interface reage aos eventos
 
