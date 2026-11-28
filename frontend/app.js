@@ -36,6 +36,19 @@ const readProvider = new ethers.JsonRpcProvider(CONFIG.rpcUrl, CONFIG.chainId, {
   pollingInterval: 4000,
 });
 
+// RPCs públicos com vários servidores às vezes respondem "block range extends beyond current head"
+// quando um servidor está 1 bloco atrás. Devolver [] faz o ethers tentar o mesmo intervalo no próximo bloco.
+const rawGetLogs = readProvider.getLogs.bind(readProvider);
+readProvider.getLogs = async (filter) => {
+  try {
+    return await rawGetLogs(filter);
+  } catch (e) {
+    const msg = e?.error?.message || e?.info?.error?.message || e?.message || "";
+    if (/beyond current head|block range|header not found/i.test(msg)) return [];
+    throw e;
+  }
+};
+
 const factoryRead = CONFIG.factoryAddress
   ? new ethers.Contract(CONFIG.factoryAddress, FACTORY_ABI, readProvider)
   : null;
@@ -388,12 +401,13 @@ function tick() {
     if (p && nowChain() >= p.deadline) {
       state.openPools.delete(addr);
       renderPools();
-      if (state.selected === addr) {
-        toast("⏱ O prazo acabou — formulário de palpite bloqueado.");
-        renderDetail();
-      }
+      if (state.selected === addr) toast("⏱ O prazo acabou — formulário de palpite bloqueado.");
     }
   }
+
+  // Garante que o modal aberto reflita a fase atual (ex.: prazo acabou enquanto o usuário olhava)
+  const sel = state.selected && state.pools.get(state.selected);
+  if (sel && state.renderedPhase !== phase(sel) && !state.rendering) renderDetail();
 }
 
 // ---------------------------------------------------------------------
@@ -478,6 +492,18 @@ async function openPool(addr) {
 }
 
 async function renderDetail() {
+  state.rendering = true;
+  try {
+    await renderDetailInner();
+  } catch (e) {
+    console.warn("Falha ao atualizar detalhes; tentando de novo", e);
+    state.renderedPhase = null; // o relógio tenta de novo no próximo segundo
+  } finally {
+    state.rendering = false;
+  }
+}
+
+async function renderDetailInner() {
   const addr = state.selected;
   const p = state.pools.get(addr);
   if (!addr || !p) return;
@@ -501,6 +527,7 @@ async function renderDetail() {
   };
 
   const ph = phase(p);
+  state.renderedPhase = ph;
   const iAmOrganizer = isMe(p.organizer);
   const winnerSet = new Set(winners.map((w) => w.toLowerCase()));
   const myBet = state.myBets.get(addr);
