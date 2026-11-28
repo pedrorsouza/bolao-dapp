@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bolão On-Chain</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ball">⚽</span>
+      <div>
+        <h1>Bolão On-Chain</h1>
+        <p class="tagline">Palpites e prêmios sem precisar confiar no organizador</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="live" class="live" title="Escutando eventos da rede"><span class="dot"></span><span id="live-text">conectando…</span></span>
+      <span id="network-badge" class="badge badge-net">—</span>
+      <div id="account-box" class="account-box hidden">
+        <span id="account-addr" class="mono"></span>
+        <span id="account-balance" class="muted mono"></span>
+      </div>
+      <button id="btn-connect" class="btn btn-primary">Conectar carteira</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="pools-section">
+      <div class="section-head">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-filter="all">Todos</button>
+          <button class="tab" data-filter="open">Abertos</button>
+          <button class="tab" data-filter="waiting">Aguardando resultado</button>
+          <button class="tab" data-filter="done">Encerrados</button>
+          <button class="tab" data-filter="mine">Meus</button>
+        </div>
+        <button id="btn-new" class="btn btn-accent">+ Criar bolão</button>
+      </div>
+      <div id="pools" class="pools-grid">
+        <div class="empty">Carregando bolões…</div>
+      </div>
+    </section>
+
+    <aside class="feed-section">
+      <h2>Ao vivo <small class="muted">eventos da blockchain</small></h2>
+      <ul id="feed" class="feed">
+        <li class="feed-item muted">Aguardando eventos…</li>
+      </ul>
+      <p class="contract-ref muted">
+        Factory: <a id="factory-link" class="mono" target="_blank" rel="noopener"></a>
+      </p>
+    </aside>
+  </main>
+
+  <!-- Modal: criar bolão -->
+  <div id="modal-new" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="new-title">
+    <div class="modal-card">
+      <button class="modal-close" data-close>×</button>
+      <h2 id="new-title">Novo bolão</h2>
+      <form id="form-new" class="form">
+        <label>Jogo / evento
+          <input name="description" required maxlength="80" placeholder="Ex.: Final da Copa do Mundo" />
+        </label>
+        <div class="row">
+          <label>Time A <input name="teamA" required maxlength="30" placeholder="Brasil" /></label>
+          <label>Time B <input name="teamB" required maxlength="30" placeholder="Argentina" /></label>
+        </div>
+        <div class="row">
+          <label>Entrada (ETH)
+            <input name="entryFee" type="number" step="0.0001" min="0.0001" value="0.001" required />
+          </label>
+          <label>Prazo para palpites
+            <input name="deadline" type="datetime-local" required />
+          </label>
+        </div>
+        <div class="presets">
+          Atalhos de prazo:
+          <button type="button" class="chip" data-preset="5">+5 min</button>
+          <button type="button" class="chip" data-preset="60">+1 h</button>
+          <button type="button" class="chip" data-preset="1440">+1 dia</button>
+          <button type="button" class="chip" data-preset="10080">+7 dias</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Criar bolão</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: detalhes do bolão -->
+  <div id="modal-pool" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <button class="modal-close" data-close>×</button>
+      <div id="pool-detail"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "bolao-dapp",
+  "version": "1.0.0",
+  "description": "DApp de bolões entre amigos na Sepolia - Projeto Final INF17402 (Blockchains e Smart Contracts)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "seed:local": "hardhat run scripts/seed-local.js --network localhost",
+    "advance": "hardhat run scripts/advance-time.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "node -e \"const d=require('./deployments/sepolia.json');require('child_process').execSync('npx hardhat verify --network sepolia '+d.factoryAddress,{stdio:'inherit'})\"",
+    "serve": "npx --yes http-server frontend -p 8080 -c-1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.29.2"
+  },
+  "private": true
+}
