@@ -3,6 +3,29 @@
 DApp de bolões entre amigos, colegas de trabalho ou de turma, rodando na rede de teste **Sepolia**.
 Projeto Final de **INF17402 – Blockchains e Smart Contracts** (UFES).
 
+## 🚀 DApp publicada
+
+| | |
+|---|---|
+| **Interface** | https://pedrorsouza.github.io/bolao-dapp/ |
+| **PoolFactory (Sepolia)** | [`0x533f1c29F4D4F4b9A533455498262F6DEb826946`](https://sepolia.etherscan.io/address/0x533f1c29F4D4F4b9A533455498262F6DEb826946) |
+| **Rede** | Sepolia (chainId 11155111) |
+
+### Testando a versão publicada (sem instalar nada)
+
+1. Instale a extensão **MetaMask** no navegador e crie/use uma conta **sua** (nunca as contas de teste do Hardhat, cujas chaves são públicas).
+2. Pegue **Sepolia ETH** grátis no [faucet do Google Cloud](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) (0,05 ETH por dia; precisa de login Google).
+   Custos aproximados na Sepolia: criar bolão ≈ 0,016 ETH de gás · palpite ≈ entrada + 0,001 · informar resultado ≈ 0,002.
+3. Abra a interface e clique em **Conectar carteira** (ela troca a MetaMask para a Sepolia).
+4. Fluxo para demonstrar:
+   - **Organizador**: *+ Criar bolão* com prazo curto (atalho **+5 min**) e entrada pequena (ex.: 0,001 ETH).
+   - **Participantes** (de preferência outra conta/outro computador): abrem o card e registram o palpite. Todas as telas abertas atualizam participantes e prêmio em tempo real (painel **Ao vivo**).
+   - Quando o prazo acaba, o formulário de palpite trava sozinho. Qualquer pessoa pode clicar em *Registrar encerramento on-chain* (evento `BettingClosed`).
+   - **Organizador** informa o placar oficial no *Painel do organizador*. O contrato paga na hora, e quem ganhou vê **"🏆 Você acertou! Prêmio enviado"**.
+5. Para ver tudo on-chain, clique no endereço do contrato do bolão (link para o Etherscan).
+
+> Para rodar os **testes unitários** ou uma **rede local** sem gastar ETH de teste, veja [Rodando localmente](#rodando-localmente).
+
 ## O problema
 
 Num bolão comum, uma pessoa recolhe o dinheiro de todos por Pix, anota os palpites numa planilha e depois paga os vencedores. Todos precisam **confiar no organizador**, que pode atrasar o pagamento, errar a apuração ou alterar palpites.
@@ -115,6 +138,12 @@ Na MetaMask, importe uma das contas impressas pelo `npm run node` (ex.: conta #0
 > Se a MetaMask reclamar de "nonce" após reiniciar o `npm run node`: Configurações → Avançado → **Limpar dados da aba de atividades**.
 
 ## Deploy na Sepolia
+
+> **Já implantado** — veja [DApp publicada](#-dapp-publicada). Só refaça se mudar os contratos.
+>
+> **Opção sem chave privada (usada no deploy atual):** abra `https://<usuario>.github.io/bolao-dapp/deploy.html`, conecte a MetaMask, clique em *Implantar PoolFactory* e depois rode `node scripts/set-config.js <endereco> <bloco>` e faça commit. A chave nunca sai da carteira.
+
+**Opção via Hardhat:**
 
 1. **ETH de teste**: pegue Sepolia ETH num faucet (ex.: Google Cloud Web3 Faucet, Alchemy ou Infura). ~0,05 ETH é suficiente.
 2. **Configurar**: `cp .env.example .env` e preencha `PRIVATE_KEY` (de uma conta só de testes) e, se tiver, `SEPOLIA_RPC_URL` da Alchemy/Infura.
