@@ -1,3 +1,4 @@
+// Autores: Pedro Antônio Rosa de Souza e Eduardo Marchese Perim
 // Atualiza frontend/config.js com o endereço de uma PoolFactory já implantada na Sepolia
 // (ex.: implantada pela página frontend/deploy.html via MetaMask).
 // Uso: node scripts/set-config.js <endereco> [blocoDoDeploy]

@@ -1,3 +1,4 @@
+// Autores: Pedro Antônio Rosa de Souza e Eduardo Marchese Perim
 // Faz o deploy da PoolFactory e gera frontend/config.js com endereço + ABIs.
 // Uso:
 //   npx hardhat run scripts/deploy.js --network sepolia

@@ -1,3 +1,6 @@
+// Testes unitários do Bolão On-Chain (Hardhat + Mocha + Chai)
+// Autores: Pedro Antônio Rosa de Souza e Eduardo Marchese Perim
+
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
 const { time, loadFixture } = require("@nomicfoundation/hardhat-toolbox/network-helpers");

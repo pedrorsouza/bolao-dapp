@@ -1,5 +1,7 @@
 // =====================================================================
 // Bolão On-Chain — interface (ethers.js v6, sem frameworks)
+// Autores: Pedro Antônio Rosa de Souza e Eduardo Marchese Perim
+// INF17402 - Blockchains e Smart Contracts (UFES)
 //
 // Duas conexões com a blockchain:
 //   - readProvider  (JsonRpcProvider): leitura e ESCUTA DE EVENTOS. Funciona mesmo sem carteira.

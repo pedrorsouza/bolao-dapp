@@ -1,7 +1,9 @@
 # ⚽ Bolão On-Chain
 
 DApp de bolões entre amigos, colegas de trabalho ou de turma, rodando na rede de teste **Sepolia**.
-Projeto Final de **INF17402 – Blockchains e Smart Contracts** (UFES).
+Projeto Final de **INF17402 – Blockchains e Smart Contracts** (UFES) — Profa. Roberta Lima Gomes.
+
+**Dupla:** Pedro Antônio Rosa de Souza e Eduardo Marchese Perim
 
 ## 🚀 DApp publicada
 

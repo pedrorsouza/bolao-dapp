@@ -15,12 +15,16 @@
     "serve": "npx --yes http-server frontend -p 8080 -c-1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Pedro Antônio Rosa de Souza e Eduardo Marchese Perim",
   "license": "MIT",
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "dotenv": "^18.0.10",
     "hardhat": "^2.29.2"
   },
-  "private": true
+  "private": true,
+  "contributors": [
+    "Pedro Antônio Rosa de Souza",
+    "Eduardo Marchese Perim"
+  ]
 }
