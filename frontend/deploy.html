@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deploy da PoolFactory — Bolão On-Chain</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .wrap { max-width: 640px; margin: 40px auto; padding: 0 20px; }
+    .step { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .step h2 { margin: 0 0 8px; font-size: 16px; }
+    .out { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+    .ok { color: var(--pitch); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-ball">⚽</span><div><h1>Deploy da PoolFactory</h1><p class="tagline">Implanta o contrato na Sepolia usando a sua MetaMask (a chave privada nunca sai da carteira)</p></div></div>
+  </header>
+  <div class="wrap">
+    <div class="step">
+      <h2>1. Conectar a MetaMask na Sepolia</h2>
+      <button id="connect" class="btn btn-primary">Conectar</button>
+      <p id="acct" class="out"></p>
+    </div>
+    <div class="step">
+      <h2>2. Implantar o contrato</h2>
+      <button id="deploy" class="btn btn-accent" disabled>Implantar PoolFactory</button>
+      <p id="status" class="out"></p>
+    </div>
+    <div class="step">
+      <h2>3. Resultado</h2>
+      <p id="result" class="out muted">—</p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { ethers } from "./vendor/ethers.min.js";
+    import { FACTORY_ARTIFACT } from "./factory-artifact.js";
+
+    const SEPOLIA = { chainId: "0xaa36a7" };
+    const $ = (id) => document.getElementById(id);
+    let signer;
+
+    $("connect").onclick = async () => {
+      try {
+        if (!window.ethereum) throw new Error("MetaMask não encontrada neste navegador.");
+        await window.ethereum.request({ method: "eth_requestAccounts" });
+        await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [SEPOLIA] });
+        const provider = new ethers.BrowserProvider(window.ethereum, "any");
+        signer = await provider.getSigner();
+        const addr = await signer.getAddress();
+        const bal = await provider.getBalance(addr);
+        $("acct").innerHTML = `Conta: ${addr}<br>Saldo Sepolia: ${ethers.formatEther(bal)} ETH` +
+          (bal < ethers.parseEther("0.01") ? `<br><b style="color:var(--red)">Saldo baixo — pegue Sepolia ETH num faucet antes.</b>` : "");
+        $("deploy").disabled = false;
+      } catch (e) {
+        $("acct").textContent = "Erro: " + (e.shortMessage || e.message);
+      }
+    };
+
+    $("deploy").onclick = async () => {
+      $("deploy").disabled = true;
+      try {
+        $("status").textContent = "Confirme a transação na MetaMask…";
+        const factory = new ethers.ContractFactory(FACTORY_ARTIFACT.abi, FACTORY_ARTIFACT.bytecode, signer);
+        const contract = await factory.deploy();
+        const tx = contract.deploymentTransaction();
+        $("status").innerHTML = `Transação enviada: <a target="_blank" href="https://sepolia.etherscan.io/tx/${tx.hash}">${tx.hash}</a><br>Aguardando confirmação…`;
+        const receipt = await tx.wait();
+        const address = await contract.getAddress();
+        $("status").innerHTML += `<br><span class="ok">✔ Confirmado no bloco ${receipt.blockNumber}</span>`;
+        $("result").innerHTML =
+          `<span class="ok">PoolFactory implantada!</span><br><br>` +
+          `Endereço: <b>${address}</b><br>Bloco: <b>${receipt.blockNumber}</b><br>` +
+          `<a target="_blank" href="https://sepolia.etherscan.io/address/${address}">Ver no Etherscan ↗</a><br><br>` +
+          `Atualize o config com:<br><code>node scripts/set-config.js ${address} ${receipt.blockNumber}</code>`;
+      } catch (e) {
+        $("status").textContent = "Erro: " + (e.shortMessage || e.message);
+        $("deploy").disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
