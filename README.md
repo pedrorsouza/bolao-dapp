@@ -173,6 +173,8 @@ python3 -m http.server 8080
 
 ## Gravando o vídeo dos testes (2–3 min)
 
+🎬 **Vídeo da demonstração dos testes:** [`docs/video-testes.mp4`](docs/video-testes.mp4) (2min15s — `npx hardhat test` com os 24 testes passando e `npx hardhat coverage`).
+
 Roteiro sugerido:
 1. Mostre rapidamente `test/BolaoDApp.test.js` e explique os blocos (`describe`) — criação via factory, palpites, prazo, resultado via factory, segurança.
 2. Rode `npx hardhat test` e mostre os 24 testes passando, destacando os que testam cada **modifier** (o nome do modifier aparece no título do teste).
