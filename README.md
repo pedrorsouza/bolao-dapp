@@ -12,6 +12,7 @@ Projeto Final de **INF17402 – Blockchains e Smart Contracts** (UFES) — Profa
 | **Interface** | https://pedrorsouza.github.io/bolao-dapp/ |
 | **PoolFactory (Sepolia)** | [`0x533f1c29F4D4F4b9A533455498262F6DEb826946`](https://sepolia.etherscan.io/address/0x533f1c29F4D4F4b9A533455498262F6DEb826946) |
 | **Rede** | Sepolia (chainId 11155111) |
+| **Conta que implantou** | [`0x031C2c8F31d7ECFF213581bF70cB208a05766F6a`](https://sepolia.etherscan.io/address/0x031C2c8F31d7ECFF213581bF70cB208a05766F6a) |
 
 ### Testando a versão publicada (sem instalar nada)
 
